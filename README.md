@@ -1,3 +1,9 @@
+# OXR local pipeline
+
+[Powered by SoMark OXR](https://github.com/SoMarkAI/OXR)
+
+Use this fork to download verified model files and convert PDFs or images locally. [Fresh install and handoff](pipeline/README.md)
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/SoMarkAI/image_bed/main/OXR_README/assets/header.png" alt="" />
