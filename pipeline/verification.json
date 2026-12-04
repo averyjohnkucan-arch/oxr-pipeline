@@ -1,0 +1,26 @@
+{
+  "checkout": "2e398c2ce6ac5617805c2a0424ae9ebc1a0d2a1a",
+  "input": "one-page image-only PDF",
+  "matched_text": {
+    "Juniper Library": true,
+    "4071": true,
+    "32": true,
+    "128.50": true
+  },
+  "runtime": "native upstream all-in-one services",
+  "hardware": "RTX PRO 5000 Blackwell Laptop GPU",
+  "model_network": "offline",
+  "linked_model_test": {
+    "revision": "c708407f9d2b4df658f2543d9132b62bb7221df4",
+    "real_transfer_bytes_before_stop": 65536,
+    "link_type": "file symlink",
+    "expected_sha256": "795bb2f1faac579f58829913f2c606202531a96c1203e19ef7a70b103fb7ea51",
+    "observed_sha256": "795bb2f1faac579f58829913f2c606202531a96c1203e19ef7a70b103fb7ea51",
+    "expected_local_md5": "6744962365a3fe124c5c9bace701fcc6",
+    "observed_md5": "6744962365a3fe124c5c9bace701fcc6",
+    "normal_installer_skipped_weight_download": true,
+    "all_registered_files": 23
+  },
+  "source_revision": "b2ee4ac12ed220bf7fefa74951babf0d3b05e766",
+  "date_utc": "2026-12-04"
+}
