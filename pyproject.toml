@@ -1,6 +1,6 @@
 [project]
 name = "somark-oxr"
-version = "0.1.1"
+version = "0.1.2"
 description = "Optical Everything Recognition — high-performance document parsing"
 readme = "README.md"
 license = "LicenseRef-OXR"
@@ -17,6 +17,7 @@ dependencies = [
     "pydantic-settings",
     "PyYAML",
     "httpx",
+    "markdown-it-py>=3",
 ]
 
 [project.scripts]

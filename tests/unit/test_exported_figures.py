@@ -54,3 +54,27 @@ def test_figure_formats_and_relocatable_export(tmp_path, monkeypatch):
     shutil.move(output.parent, moved)
     asset = moved / unquote("new%20chart.assets/" + digest + ".png")
     assert np.array_equal(cv2.imread(str(asset)), image)
+
+
+def test_export_preserves_code_and_downloads_only_actual_figures(tmp_path):
+    png = cv2.imencode(".png", np.zeros((2, 3, 3), dtype=np.uint8))[1].tobytes()
+    digest = hashlib.sha256(png).hexdigest()
+    path = f"/v1/images/{digest}.png"
+    real = f"![chart]({path})"
+    missing = f'![](/v1/images/{"0" * 64}.png)'
+    fenced = f"> ~~~~markdown\r\n> {missing}\r\n> ~~~\r\n> {real}\r\n> ~~~~\r\n\r\n"
+    indented = f"    {missing}\r\n\r\n"
+    mixed = f"`{real}` and "
+    unclosed = f"\r\n\r\n```markdown\r\n{missing}"
+    source = fenced + indented + mixed + real + unclosed
+    calls = []
+
+    def get_image(request):
+        calls.append(request.url.path)
+        assert request.url.path == path
+        return httpx.Response(200, content=png)
+
+    with httpx.Client(transport=httpx.MockTransport(get_image)) as client:
+        result = export.export_figures(source, client, "http://localhost", tmp_path / "scan.md")
+    assert result == fenced + indented + mixed + f"![chart](scan.assets/{digest}.png)" + unclosed
+    assert calls == [path]

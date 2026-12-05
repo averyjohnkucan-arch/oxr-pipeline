@@ -12,11 +12,13 @@ import tempfile
 from urllib.parse import quote
 
 import httpx
+from markdown_it import MarkdownIt
 
 # Only the API's generated figure references are fetched. Other document links
 # may point to external sites or may have been transcribed from the source.
 FIGURE = re.compile(
-    r"""(?P<prefix>!\[[^\]\n]*\]\(|<img\b[^>\n]*?\bsrc=["'])(?P<path>/v1/images/(?P<digest>[0-9a-f]{64})\.png)(?=[)"'])""",
+    r"(?P<code>(?<!`)(?P<ticks>`+)(?!`)(?s:.*?)(?<!`)(?P=ticks)(?!`))"
+    r"""|(?P<prefix>!\[[^\]\n]*\]\(|<img\b[^>\n]*?\bsrc=["'])(?P<path>/v1/images/(?P<digest>[0-9a-f]{64})\.png)(?=[)"'])""",
     re.IGNORECASE,
 )
 
@@ -38,6 +40,8 @@ def export_figures(markdown, client, base, output):
     references = {}
 
     def replace(match):
+        if match["code"] is not None:
+            return match[0]
         path, expected = match["path"], match["digest"]
         url = base + path
         if output is None:
@@ -55,7 +59,24 @@ def export_figures(markdown, client, base, output):
             references[path] = quote(directory.name, safe="") + "/" + target.name
         return match["prefix"] + references[path]
 
-    return FIGURE.sub(replace, markdown)
+    if "/v1/images/" not in markdown.lower():
+        return markdown
+    # CommonMark maps these tokens to half-open source line ranges, including
+    # nested list/quote contents. Editing the original text preserves formatting.
+    lines = re.split(r"(?<=\n)|(?<=\r)(?!\n)", markdown)
+    parts = []
+    previous_end = 0
+    for token in MarkdownIt("commonmark").parse(markdown):
+        if token.type not in {"inline", "html_block"}:
+            continue
+        if token.type == "inline" and not any(child.type in {"image", "html_inline"} for child in token.children):
+            continue
+        start, end = token.map
+        parts.append("".join(lines[previous_end:start]))
+        parts.append(FIGURE.sub(replace, "".join(lines[start:end])))
+        previous_end = end
+    parts.extend(lines[previous_end:])
+    return "".join(parts)
 
 
 def main():

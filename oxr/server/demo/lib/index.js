@@ -2,6 +2,7 @@ import { createRenderer, sanitizeMarkup, renderedNodesForRange, sourceNodesForRa
 import { createPageImage, createLegend } from "./layout.js";
 import { PageSync, initSplitter } from "./page-sync.js";
 import { downloadLayoutImage } from "./layout-export.js";
+import { portableMarkdown } from "./markdown-export.js";
 import { readModelOptions, readParsingOptions, resetStatus, startStatus, updateStatusPages, finishStatus } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +11,7 @@ const resultViewports = [$("rendered-viewport"), $("source-viewport"), $("layout
 const renderer = createRenderer();
 let pages = [];
 let markdown = "";
+let resultJobId = "";
 let fileName = "document";
 let lastFile = null;
 let activeTab = "rendered";
@@ -122,8 +124,9 @@ function updatePageImages(incoming) {
     renderFiles();
 }
 
-function showResult(result) {
+function showResult(result, jobId) {
     markdown = String(result.outputs?.markdown || "");
+    resultJobId = jobId;
     const images = new Map(pages.map((page) => [page.page_num, page]));
     pages = (result.demo_pages || []).map((page) => ({ ...images.get(page.page_num), ...page, keep_header_footer: result.metadata?.keep_header_footer === true })).sort((a, b) => a.page_num - b.page_num);
     if (!pages.length) throw new Error("The server returned no document pages.");
@@ -310,7 +313,7 @@ async function upload(file) {
             if (status.status === "success") {
                 const result = await request(status.result_url || `/v1/demo/jobs/${encodeURIComponent(job.id)}/result`);
                 if (currentGeneration === generation) {
-                    showResult(result);
+                    showResult(result, job.id);
                     setProgress(null);
                     updateStatusPages(pages.length);
                     finishStatus(null, result.metadata);
@@ -393,14 +396,30 @@ document.querySelectorAll("[data-tab]").forEach((tab) => {
         tabs[index].focus();
     });
 });
-$("download-button").addEventListener("click", () => {
+$("download-button").addEventListener("click", async () => {
     if (!resultReady) return;
-    const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `${fileName.replace(/\.[^.]+$/, "") || "document"}.md`;
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const current = generation;
+    const button = $("download-button");
+    const errorNotice = $("status-error");
+    button.disabled = true;
+    errorNotice.hidden = true;
+    try {
+        const content = await portableMarkdown(markdown, pages, resultJobId, requestController.signal);
+        if (current !== generation) return;
+        const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `${fileName.replace(/\.[^.]+$/, "") || "document"}.md`;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+        if (current === generation) {
+            errorNotice.textContent = `Markdown download failed. ${error.message}`;
+            errorNotice.hidden = false;
+        }
+    } finally {
+        if (current === generation) button.disabled = false;
+    }
 });

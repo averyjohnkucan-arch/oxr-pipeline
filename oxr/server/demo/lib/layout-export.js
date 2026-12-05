@@ -9,7 +9,7 @@ function imageLoaded(src) {
     });
 }
 
-function dataURL(blob) {
+export function dataURL(blob) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
