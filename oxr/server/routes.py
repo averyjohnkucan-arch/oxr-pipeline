@@ -1,10 +1,13 @@
 import json
 import logging
+import re
 import uuid
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, UploadFile, File, Form, BackgroundTasks, Request
-from fastapi.responses import JSONResponse
+from fastapi import HTTPException
+from fastapi.responses import FileResponse, JSONResponse
+from oxr.pipeline.image_assets import api_image_directory
 from oxr.pipeline.errors import get_public_error_message
 from oxr.server.schemas import (
     SyncParseResponse, 
@@ -19,6 +22,16 @@ from oxr.server.queue.memory_store import MemoryTaskStore
 
 router = APIRouter()
 LOGGER = logging.getLogger(__name__)
+
+@router.get("/images/{name}")
+def document_image(name: str):
+    if not re.fullmatch(r"[a-f0-9]{64}\.png", name):
+        raise HTTPException(404)
+    path = api_image_directory() / name
+    if path.is_symlink() or not path.is_file():
+        raise HTTPException(404)
+    return FileResponse(path, media_type="image/png")
+
 
 DEFAULT_OUTPUT_FORMATS = ["markdown", "json"]
 SUPPORTED_OUTPUT_FORMATS = {"markdown", "json"}

@@ -9,7 +9,8 @@ def postprocess_picture(block: Block, image: np.ndarray, file_name: str, page_nu
     """Save picture crop and return markdown reference."""
     assets = image_assets.get()
     if assets is not None:
-        block.content = f"![]({assets.save(image)})"
+        reference = assets.save(image)
+        block.content = f"![]({reference})" if reference else ""
         block.format = ContentFormat.MARKDOWN
         return block
     # filename without extension

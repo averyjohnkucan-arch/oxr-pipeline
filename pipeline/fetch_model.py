@@ -68,16 +68,22 @@ def main():
     p.add_argument("--verify", action="store_true", help="check every file without downloading")
     args = p.parse_args()
     root = args.directory.expanduser().resolve()
+    if args.verify:
+        for row in MODEL["files"]:
+            if not check(root / row["path"], row):
+                raise ValueError(f"Missing or mismatched registered file: {row['path']}")
+        print(f"Verified all {len(MODEL['files'])} pinned model files", flush=True)
+        return
     root.mkdir(parents=True, exist_ok=True)
     with (root / ".oxr-install.lock").open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for row in MODEL["files"]:
             path = root / row["path"]
             if check(path,row):
-                if not args.verify: path.with_name(path.name + ".download").unlink(missing_ok=True)
+                path.with_name(path.name + ".download").unlink(missing_ok=True)
                 print("Verified existing",row["path"],flush=True)
                 continue
-            if args.verify or path.exists():
+            if path.exists():
                 raise ValueError(f"Missing or mismatched registered file: {path}")
             path.parent.mkdir(parents=True,exist_ok=True)
             if args.link_from:

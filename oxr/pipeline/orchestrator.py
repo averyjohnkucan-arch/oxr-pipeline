@@ -17,7 +17,7 @@ from oxr.pipeline.reading_order import resolve_reading_orders
 from oxr.pipeline.recognition import recognize_pages
 from oxr.pipeline.assembler import assemble_markdown
 from oxr.pipeline.models import Block, BlockType
-from oxr.pipeline.image_assets import ImageAssets, image_assets
+from oxr.pipeline.image_assets import ImageAssets, api_image_directory, image_assets
 from oxr.pipeline.postprocess.assembly_postprocess import blocks_to_markdown_with_ranges
 from oxr.pipeline.postprocess.formula_postprocess import (
     FORMULA_NUMBERING_ROLE, expand_formula_numbering_blocks, space_markdown_math,
@@ -113,6 +113,8 @@ async def process_decoded_document(
 ) -> Dict[str, Any]:
     """Recognize already-decoded pages, optionally collecting demo source maps."""
     assets = ImageAssets(Path(asset_dir), asset_url_prefix) if asset_dir is not None else None
+    if assets is None and element_formats and "image" in element_formats:
+        assets = ImageAssets(api_image_directory(), "/v1/images", element_formats["image"])
     token = image_assets.set(assets)
     try:
         return await _process_decoded_document(

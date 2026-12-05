@@ -256,16 +256,15 @@ def restore_table_images(raw_text: str, sources: dict[int, str]) -> str | None:
     for marker, i in zip(markers, ids):
         probe = probe.replace(
             marker,
-            f'<img data-table-image-id="{i}" alt="Table image {i}" src="{sources[i]}">',
+            f'<img data-table-image-id="{i}" alt="Table image {i}" src="{sources[i]}">' if sources[i] else "",
         )
     return probe
 
 
 def table_image_fallback(table: Block, page_image: np.ndarray) -> Block:
     """Retain the entire original table, including all pictures, on failure."""
-    table.content = (
-        f'<img alt="Table" src="{image_data_url(crop_image(page_image, table.bbox))}">'
-    )
+    reference = image_data_url(crop_image(page_image, table.bbox))
+    table.content = f'<img alt="Table" src="{reference}">' if reference else ""
     table.format = ContentFormat.HTML
     return table
 

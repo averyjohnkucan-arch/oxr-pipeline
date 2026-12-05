@@ -225,6 +225,8 @@ After downloading the code and models, start the following three services separa
 
 **OXR Model Service (Port 8080)**
 
+The native launcher binds to 127.0.0.1 by default. Set `OXR_RECOGNIZER_HOST` and `OXR_RECOGNIZER_PORT` to override the listener explicitly.
+
 OXR supports vLLM, but the official vLLM release does not yet support OXR inference. We provide an out-of-tree plugin and a loading script in the model weights folder on Hugging Face. No recompilation is needed: you can use the plugin directly with the official vLLM Docker image or CLI.
 
 ```Bash

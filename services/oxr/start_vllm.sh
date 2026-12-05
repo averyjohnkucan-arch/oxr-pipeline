@@ -14,4 +14,4 @@ exec vllm serve "$model_dir" \
   --chat-template "$model_dir/chat_template.jinja" \
   --dtype bfloat16 --max-model-len 16384 \
   --attention-config '{"backend":"TRITON_ATTN"}' \
-  --host 0.0.0.0 --port 8080 "$@"
+  --host "${OXR_RECOGNIZER_HOST:-127.0.0.1}" --port "${OXR_RECOGNIZER_PORT:-8080}" "$@"
