@@ -1,0 +1,184 @@
+{
+  "release": "https://github.com/averyjohnkucan-arch/oxr-pipeline/releases/tag/v0.1.1",
+  "tested_source_commit": "4fb56e557d28cfb50937ca81e5f8812a5ff94066",
+  "date_utc": "2026-12-05",
+  "verified_public_assets_sha256": {
+    "oxr-pipeline-tools-v0.1.1.tar.gz": "951cc19b092552b6412dff8209189534b188dc2b747bc214eb80b6f44ab4ec9b",
+    "oxr-pipeline-tools-v0.1.1.tar.gz.sha256": "4aaab192a500d7e26c55bb0718c08aa6da95ec10c842cc9aa019be85d1d00136",
+    "SHA256SUMS": "983f0fbc0abdf8ae161fc64cf7b9c182b5d31c8e37e98e68d71742bd6ecf07b7",
+    "somark_oxr-0.1.1-py3-none-any.whl": "3cbc3f6db5ae9684cd2b65aa076e5a7eb9858ac7abc5f9b9bf9c4b8b17ddbfee"
+  },
+  "install_check": {
+    "model_repository": "SoMarkAI/OXR-1.0",
+    "model_revision": "c708407f9d2b4df658f2543d9132b62bb7221df4",
+    "verified_model_files": 23,
+    "weight_files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 3068857520,
+        "sha256": "795bb2f1faac579f58829913f2c606202531a96c1203e19ef7a70b103fb7ea51",
+        "md5": "6744962365a3fe124c5c9bace701fcc6"
+      },
+      {
+        "path": "layout_analysis/last.pth",
+        "bytes": 78791307,
+        "sha256": "dff78ccf18439955362ca44a69eb28fb0b40222a7d278860589682de0176dc17",
+        "md5": "3db49b575f309ef567ec8f615d509241"
+      }
+    ],
+    "md5_origin": "Locally computed for the pinned originals.",
+    "first_payloads": [
+      {
+        "file": "model.safetensors",
+        "observed_prefix_bytes": 65536,
+        "prefix_sha256": "816aa816919d4c4f23f84e95364e3e68846a1e2c4045ea430b5d12dff8b0ddd0",
+        "stopped": true
+      },
+      {
+        "file": "layout_analysis/last.pth",
+        "observed_prefix_bytes": 65536,
+        "prefix_sha256": "6f042a096b7a0742b6d487514b2b409cc5970b4275b7b4094a36a5a040b9c5ee",
+        "stopped": true
+      }
+    ],
+    "resume": "Placed the two previously downloaded, hash-verified original weights at their registered destinations using symbolic links. The ordinary installer fetched the remaining files and verified all model files.",
+    "repeat_weight_payloads": 0,
+    "runtime": "Used existing Linux native runtime environments and cached dependency distributions. Installed the public release wheel in isolation from the source tree."
+  },
+  "regression_tests_passed": {
+    "api_and_unit": 623,
+    "layout": 41,
+    "total": 664
+  },
+  "gpu": {
+    "name": "NVIDIA RTX PRO 5000 Blackwell Generation Laptop GPU",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "driver": "595.99.02",
+    "exclusive": true,
+    "samples": 78,
+    "foreign_compute_processes": 0,
+    "teardown": "all launched service processes exited"
+  },
+  "document": {
+    "input": "One-page image-only PDF of a synthetic stationery receipt.",
+    "output": "Markdown from the native document API and the release command-line exporter.",
+    "matched_text": {
+      "Pine Harbor Stationery": true,
+      "5827": true,
+      "Blue notebooks": true,
+      "24": true,
+      "86.40": true
+    }
+  },
+  "corrections": {
+    "OXR-01": {
+      "feature": "Export figures as URL, inline Base64 or omit them.",
+      "input": "Synthetic chart image.",
+      "modes": {
+        "url": "offline relocatable PNG",
+        "base64": "embedded original pixels",
+        "none": "figure omitted"
+      },
+      "source_crop": {
+        "png_bytes": 36755,
+        "source_bbox": [
+          116.9008560180664,
+          337.34197998046875,
+          1133.7081298828125,
+          958.0651245117188
+        ],
+        "matches_printed_source_pixels": true,
+        "sha256": "3c05405f43ff98724c1d27380047846091ee5b3c1cb9fe5a50a955031138e63b"
+      },
+      "after_moving_export_directory": {
+        "png_link": "shipments%20plot.assets/3c05405f43ff98724c1d27380047846091ee5b3c1cb9fe5a50a955031138e63b.png",
+        "pixel_identical": true
+      }
+    },
+    "OXR-02": {
+      "feature": "Documented native recognition service binds to loopback by default.",
+      "listener_without_overrides": [
+        "127.0.0.1:8080"
+      ]
+    },
+    "OXR-03": {
+      "feature": "Linked upstream attribution in the served demo.",
+      "route": "/demo",
+      "visible_in_sidebar_browser": true,
+      "label": "Powered by SoMark OXR",
+      "href": "https://github.com/SoMarkAI/OXR"
+    },
+    "OXR-04": {
+      "feature": "Installed wheel includes the full Apache 2.0 text.",
+      "installed_license_suffix": "dist-info/licenses/pipeline/licenses/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "wheel_matches_source": true
+    },
+    "OXR-05": {
+      "feature": "Offline verification on a read-only model directory.",
+      "read_only_mount": true,
+      "network_disabled": true,
+      "verified": true,
+      "metadata_unchanged": true,
+      "model_files": 23
+    },
+    "OXR-06": {
+      "feature": "Documentation links resolve from the extracted standalone tools.",
+      "links_checked": 12,
+      "results": [
+        [
+          "https://github.com/SoMarkAI/OXR",
+          200
+        ],
+        [
+          "https://github.com/SoMarkAI/OXR/tree/b2ee4ac12ed220bf7fefa74951babf0d3b05e766",
+          200
+        ],
+        [
+          "https://huggingface.co/SoMarkAI/OXR-1.0/tree/c708407f9d2b4df658f2543d9132b62bb7221df4",
+          200
+        ],
+        [
+          "model.json",
+          "archive file"
+        ],
+        [
+          "https://github.com/averyjohnkucan-arch/oxr-pipeline/blob/v0.1.1/README.md",
+          200
+        ],
+        [
+          "https://github.com/averyjohnkucan-arch/oxr-pipeline/blob/v0.1.1/LICENSE",
+          200
+        ],
+        [
+          "licenses/OXR-model.txt",
+          "archive file"
+        ],
+        [
+          "https://github.com/averyjohnkucan-arch/oxr-pipeline/blob/v0.1.1/NOTICE",
+          200
+        ],
+        [
+          "licenses/Apache-2.0.txt",
+          "archive file"
+        ],
+        [
+          "https://github.com/averyjohnkucan-arch/oxr-pipeline/blob/v0.1.1/docs/benchmark.md",
+          200
+        ],
+        [
+          "https://github.com/averyjohnkucan-arch/oxr-pipeline/blob/v0.1.1/docs/frozen-100-pages.json",
+          200
+        ],
+        [
+          "verification.json",
+          "archive file"
+        ]
+      ]
+    }
+  },
+  "scope": "Functional acceptance of the published release on one GPU. Evaluation of accuracy and throughput on a benchmark corpus remains separate."
+}
